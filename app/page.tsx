@@ -29,7 +29,7 @@ type Comment = {
   id: number;
   post_id: number;
   user_id: string;
-  content_text: string;
+  comment_text: string;
   created_at: string;
 };
 
@@ -131,7 +131,7 @@ export default function HomePage() {
 
         supabase
           .from("comments")
-          .select("id,post_id,user_id,content_text,created_at")
+          .select("id,post_id,user_id,comment_text,created_at")
           .order("created_at", { ascending: true }),
 
         supabase
@@ -321,7 +321,7 @@ export default function HomePage() {
       const { error } = await supabase.from("comments").insert({
       post_id: postId,
       user_id: userId,
-      content_text: text,
+      comment_text: text,
 });
 
       if (error) throw error;
@@ -330,7 +330,7 @@ export default function HomePage() {
 
       const { data, error: readError } = await supabase
         .from("comments")
-        .select("id,post_id,user_id,content_text,created_at")
+        .select("id,post_id,user_id,comment_text,created_at")
         .order("created_at", { ascending: true });
 
       if (readError) throw readError;
@@ -592,7 +592,7 @@ export default function HomePage() {
                             <Link href={`/profile/${comment.user_id}`} style={styles.nameLink}>
                               {commenter?.full_name || "User"}
                             </Link>
-                            <span>{comment.content_text}</span>
+                            <span>{comment.comment_text}</span>
                           </div>
                         );
                       })}
