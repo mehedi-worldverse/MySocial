@@ -330,7 +330,7 @@ export default function HomePage() {
 
       const { data, error: readError } = await supabase
         .from("comments")
-        .select("id,post_id,user_id,comment_text,created_at")
+        .select("id,post_id,user_id,content_text,created_at")
         .order("created_at", { ascending: true });
 
       if (readError) throw readError;
